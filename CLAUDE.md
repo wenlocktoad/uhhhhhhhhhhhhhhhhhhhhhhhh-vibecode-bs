@@ -29,6 +29,9 @@ An original browser tower defense game. Players place towers on a grid to stop w
 | 3 | feature/chatbot | `POST /api/chat`, Tactician prompt built from shared/gameData.js plus the current game state, chat panel UI |
 | 4 | feature/design-tests | Stitch design system to tokens.css, menu/HUD screens, Playwright flows, CI |
 
+## Chat API contract
+`POST /api/chat` with `{ messages: [{ role: 'user'|'assistant', content }], gameState?: { wave, gold, lives, towers: [{ type, x, y }] } }` returns `{ reply }` or `{ error }`. The game view passes its live state to `<ChatPanel :game-state="..." />`. Unknown fields and tower types are dropped on the server.
+
 ## Development method
 1. Each feature lives on its own branch in its own git worktree (Orca). Never commit to main directly.
 2. Before coding, read the relevant skill in .claude/skills/.
