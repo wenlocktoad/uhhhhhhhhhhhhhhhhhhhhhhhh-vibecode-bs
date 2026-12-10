@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bastionkeep — Campaign Map &amp; Level Select</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFBA56',
+        'on-primary': '#452B00',
+        'primary-container': '#E09F3E',
+        'on-primary-container': '#291800',
+        'secondary': '#F85C49',
+        'on-secondary': '#2B0000',
+        'secondary-container': '#900E07',
+        'on-secondary-container': '#FFDAD4',
+        'tertiary': '#DBB9FF',
+        'on-tertiary': '#2B0053',
+        'tertiary-container': '#5E2B95',
+        'on-tertiary-container': '#F9EDFF',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#8CD17D',
+        'on-success': '#0F290A',
+        'warning': '#FEB956',
+        'on-warning': '#452B00',
+        'moss-green': '#4B5E3C',
+        'stone-path': '#7A7668',
+        'parchment': '#F2E0CC',
+        'background': '#141219',
+        'on-background': '#E6E0EA',
+        'surface': '#141219',
+        'surface-dim': '#0F0D14',
+        'surface-bright': '#3B3840',
+        'surface-container-lowest': '#0F0D14',
+        'surface-container-low': '#1C1A21',
+        'surface-container': '#211F26',
+        'surface-container-high': '#2B2930',
+        'surface-container-highest': '#36343B',
+        'on-surface': '#E6E0EA',
+        'surface-variant': '#392F21',
+        'on-surface-variant': '#D5C4B1',
+        'outline': '#9E8E7D',
+        'outline-variant': '#514536',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Silkscreen"', 'sans-serif'],
+        'headline': ['"Silkscreen"', 'sans-serif'],
+        'title': ['"Pixelify Sans"', 'sans-serif'],
+        'body': ['"Pixelify Sans"', 'sans-serif'],
+        'label': ['"Silkscreen"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '160ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'steps(2, end)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&amp;family=Silkscreen:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .pixel-art { image-rendering: pixelated; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top shared campaign bar -->
+    <header class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md bg-surface-container-low border-b-2 border-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to Main Menu" class="inline-flex items-center justify-center w-10 h-10 bg-surface-container-high text-on-surface border-2 border-b-4 border-outline-variant rounded-sm hover:bg-surface-bright hover:border-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <div>
+          <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">CAMPAIGN MAP</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Realm of Elderglen • Select a stronghold to defend</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="inline-flex items-center gap-gutter-xs bg-surface-container border-2 border-outline-variant rounded-sm px-gutter-md py-gutter-xs">
+          <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">star</span>
+          <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">14 / 24</span>
+        </div>
+        <div class="inline-flex items-center gap-gutter-xs bg-surface-container border-2 border-outline-variant rounded-sm px-gutter-md py-gutter-xs">
+          <span class="material-symbols-outlined text-tertiary text-title-md" aria-hidden="true">diamond</span>
+          <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">1,420</span>
+        </div>
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container-high text-on-surface border-2 border-b-4 border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-label text-label-lg hover:bg-surface-bright hover:border-primary active:translate-y-0.5 transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">castle</span>
+          <span data-design-text-token="label-lg">Tower Loadout</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main split: interactive pixel world map + stage briefing panel -->
+    <main class="flex-1 grid grid-cols-12 gap-gutter-lg p-gutter-lg">
+      <!-- Interactive world map (8 cols) -->
+      <section aria-label="Kingdom map" class="col-span-8 relative bg-surface-container-lowest border-2 border-outline-variant rounded-sm overflow-hidden min-h-[540px]">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9C6c5kKxcn0Ggq2lnOQj7R-jL_NzyoJDWfHSpynTs0PsBQ0n2KBdogkpJ3uSNhduRChuSJ8RugZ1VblZrYoxI33CCSPp_iObSQkIDbz81NIdRBfqbV49bB1XzinAtlUVkZA2tM3Sk2xT959GkZLg0tvyB5K3pDlPfVee0TjRwZQwugTJUw3LWe-atVeYsEMPVxUHBzZci1bF0WH79lzpxwd8HJ0_Lro4ifO_qzdHygAJIvNpdY6jpgifV3w" alt="Pixel-art kingdom campaign map" class="pixel-art w-full h-full object-cover">
+
+        <!-- Stage 1: Cleared -->
+        <button type="button" onclick="selectStage(1)" data-stage="1" class="stage-pin absolute top-[62%] left-[18%] flex flex-col items-center gap-gutter-xs cursor-pointer group">
+          <span class="w-11 h-11 bg-moss-green text-parchment border-2 border-b-4 border-surface-dim rounded-sm flex items-center justify-center group-hover:border-primary">
+            <span class="material-symbols-outlined">flag</span>
+          </span>
+          <span class="bg-surface-container-lowest/95 border border-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm text-parchment">
+            I. Oakhaven
+          </span>
+        </button>
+
+        <!-- Stage 2: Cleared -->
+        <button type="button" onclick="selectStage(2)" data-stage="2" class="stage-pin absolute top-[44%] left-[38%] flex flex-col items-center gap-gutter-xs cursor-pointer group">
+          <span class="w-11 h-11 bg-moss-green text-parchment border-2 border-b-4 border-surface-dim rounded-sm flex items-center justify-center group-hover:border-primary">
+            <span class="material-symbols-outlined">flag</span>
+          </span>
+          <span class="bg-surface-container-lowest/95 border border-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm text-parchment">
+            II. Thornwood
+          </span>
+        </button>
+
+        <!-- Stage 3: Active Frontier -->
+        <button type="button" onclick="selectStage(3)" data-stage="3" class="stage-pin absolute top-[55%] left-[58%] flex flex-col items-center gap-gutter-xs cursor-pointer group">
+          <span class="w-12 h-12 bg-primary text-on-primary border-2 border-b-4 border-on-primary rounded-sm flex items-center justify-center">
+            <span class="material-symbols-outlined">swords</span>
+          </span>
+          <span class="bg-primary text-on-primary border border-on-primary rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm">
+            III. Ashen Ford
+          </span>
+        </button>
+
+        <!-- Stage 4: Locked -->
+        <button type="button" onclick="selectStage(4)" data-stage="4" class="stage-pin absolute top-[24%] left-[74%] flex flex-col items-center gap-gutter-xs cursor-pointer group">
+          <span class="w-11 h-11 bg-surface-container-high text-outline border-2 border-b-4 border-outline-variant rounded-sm flex items-center justify-center group-hover:border-secondary">
+            <span class="material-symbols-outlined">lock</span>
+          </span>
+          <span class="bg-surface-container-lowest/95 border border-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm text-outline">
+            IV. Obsidian Keep
+          </span>
+        </button>
+      </section>
+
+      <!-- Stage briefing drawer (4 cols) -->
+      <aside class="col-span-4 bg-surface-container border-2 border-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="stage-badge" class="inline-flex items-center justify-center bg-secondary-container text-on-secondary-container border border-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">
+              ACTIVE FRONTIER
+            </span>
+            <div id="stage-stars" class="flex items-center gap-gutter-xs text-primary">
+              <span class="material-symbols-outlined text-title-md">star_border</span>
+              <span class="material-symbols-outlined text-title-md">star_border</span>
+              <span class="material-symbols-outlined text-title-md">star_border</span>
+            </div>
+          </div>
+
+          <div>
+            <h2 id="stage-title" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Ashen Ford</h2>
+            <p id="stage-desc" class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+              Dual stone bridges funnel bone walkers and armored trolls toward the eastern gate. Arcane towers excel against spectral knights.
+            </p>
+          </div>
+
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDx4fCEDqH2-VMca8xKJG0ybyVk9PfyQV-jG-KFwfSaS7CWsY-yc0bd8LZRjADc_dSncBtdGtr7dJSQ2bLPBQzrRug3C6n6FUfDV2e3avG7iAWUKZzeMOTREg1acjHNHrwF9ITY7MxOl-Fkvz8vSHaeSGqPowwW1JCmtqQ9Srw-qPOOduF4eGz2BszELaZEZw5VS8cW_SqkmVFyjq0xGGEqQUnSkomIv4nAQceY8yzY_ij49f7TqCE5d9I" alt="Ashen Ford tactical preview" class="pixel-art w-full h-40 object-cover rounded-sm border-2 border-outline-variant">
+
+          <!-- Difficulty tabs -->
+          <!-- COMPONENT: tabs-with-icon -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+            <div role="tablist" aria-label="Difficulty mode" class="grid grid-cols-2 gap-gutter-xs">
+              <button role="tab" id="tab-campaign" aria-selected="true" onclick="setDifficulty(this, &#39;12 Waves • +250 Gems&#39;)" class="diff-tab inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm bg-primary text-on-primary border-2 border-on-primary rounded-sm font-label text-label-sm cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield</span>
+                <span data-design-text-token="label-sm">Standard</span>
+              </button>
+              <button role="tab" id="tab-ironclad" aria-selected="false" onclick="setDifficulty(this, &#39;15 Waves • +500 Gems&#39;)" class="diff-tab inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm bg-surface-container-high text-on-surface-variant border-2 border-outline-variant rounded-sm font-label text-label-sm hover:bg-surface-bright cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">skull</span>
+                <span data-design-text-token="label-sm">Ironclad</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tactical stats -->
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-sm">
+              <span class="font-label text-label-sm text-outline block" data-design-text-token="label-sm">WAVES</span>
+              <span id="stage-waves" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">12 Waves</span>
+            </div>
+            <div class="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-sm">
+              <span class="font-label text-label-sm text-outline block" data-design-text-token="label-sm">REWARD</span>
+              <span id="stage-reward" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">+250 Gems</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary launch CTA -->
+        <!-- COMPONENT: button-with-icon -->
+        <button id="deploy-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary border-2 border-b-4 border-on-primary rounded-sm px-gutter-md py-gutter-sm font-label text-label-lg hover:bg-primary-container active:translate-y-0.5 transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">swords</span>
+          <span data-design-text-token="label-lg">Deploy to Battle</span>
+        </button>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const stages = {
+      1: { title: 'Oakhaven Gate', badge: 'CLEARED • 3/3', desc: 'Borderland meadow guarding the southern supply road from goblin raiders.', waves: '8 Waves', reward: '+120 Gems', locked: false },
+      2: { title: 'Thornwood Pass', badge: 'CLEARED • 2/3', desc: 'Dense pine ambush lanes where flying gargoyles bypass ground barricades.', waves: '10 Waves', reward: '+180 Gems', locked: false },
+      3: { title: 'Ashen Ford', badge: 'ACTIVE FRONTIER', desc: 'Dual stone bridges funnel bone walkers and armored trolls toward the eastern gate. Arcane towers excel against spectral knights.', waves: '12 Waves', reward: '+250 Gems', locked: false },
+      4: { title: 'Obsidian Keep', badge: 'LOCKED', desc: 'Clear Ashen Ford to unlock the final siege against the Lich Warlord.', waves: '16 Waves', reward: '+600 Gems', locked: true }
+    };
+    function selectStage(id) {
+      const s = stages[id];
+      document.getElementById('stage-title').textContent = s.title;
+      document.getElementById('stage-badge').textContent = s.badge;
+      document.getElementById('stage-desc').textContent = s.desc;
+      document.getElementById('stage-waves').textContent = s.waves;
+      document.getElementById('stage-reward').textContent = s.reward;
+      const btn = document.getElementById('deploy-btn');
+      btn.disabled = s.locked;
+      btn.classList.toggle('opacity-50', s.locked);
+      btn.classList.toggle('cursor-not-allowed', s.locked);
+    }
+    function setDifficulty(el, summary) {
+      document.querySelectorAll('.diff-tab').forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.className = 'diff-tab inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm bg-surface-container-high text-on-surface-variant border-2 border-outline-variant rounded-sm font-label text-label-sm hover:bg-surface-bright cursor-pointer';
+      });
+      el.setAttribute('aria-selected', 'true');
+      el.className = 'diff-tab inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm bg-primary text-on-primary border-2 border-on-primary rounded-sm font-label text-label-sm cursor-pointer';
+      const parts = summary.split(' • ');
+      document.getElementById('stage-waves').textContent = parts[0];
+      document.getElementById('stage-reward').textContent = parts[1];
+    }
+  </script>
+
+
+</body></html>
