@@ -1,0 +1,13 @@
+/* Replaced by feature/design-tests with tokens exported from the Stitch design system */
+:root {
+  --color-bg: #10141c;
+  --color-text: #e8ecf2;
+  --font-body: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
