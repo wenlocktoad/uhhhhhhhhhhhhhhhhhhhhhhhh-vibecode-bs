@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>SVG → PNG export</title>
+<body style="font-family:system-ui;padding:20px">
+<h3>SVG → PNG export</h3>
+<pre id="log">Working…</pre>
+<script>
+const SCALES = [1, 2];
+const log = m => (document.getElementById('log').textContent += '\n' + m);
+
+async function render(svgPath, scale) {
+  const img = new Image();
+  img.src = '/client/public/sprites/' + svgPath + '?t=' + Date.now();
+  await img.decode();
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth * scale;
+  c.height = img.naturalHeight * scale;
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, 'image/png'));
+}
+
+(async () => {
+  const files = await (await fetch('/list')).json();
+  let n = 0;
+  for (const f of files) {
+    const base = f.replace(/\.svg$/, '');
+    for (const s of SCALES) {
+      const out = s === 1 ? `${base}.png` : `${base}@${s}x.png`;
+      const blob = await render(f, s);
+      const res = await fetch('/save?path=' + encodeURIComponent(out), { method: 'POST', body: blob });
+      if (!res.ok) throw new Error(out + ' ' + res.status);
+      n++;
+    }
+    log('✓ ' + base);
+  }
+  log(`DONE: ${n} files`);
+  window.exportDone = n;
+})().catch(e => { log('ERROR ' + e); window.exportDone = -1; });
+</script>

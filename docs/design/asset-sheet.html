@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vingroup HQ Defense — Asset Sheet</title>
+<style>
+  body { font-family: system-ui, Segoe UI, Arial, sans-serif; background: #f3f1ec; color: #1a1a2e; margin: 0; padding: 32px; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  .sub { color: #555; margin: 0 0 28px; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: #c8102e; margin: 32px 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+  .card { background: #fff; border: 1px solid #e0ddd5; border-radius: 10px; padding: 14px; }
+  .card .art { height: 136px; display: flex; align-items: center; justify-content: center; background: #eaf3e6; border-radius: 6px; }
+  .card .art.dark { background: #dfe3e8; }
+  .card b { display: block; margin-top: 10px; }
+  .card .role { font-size: 12px; color: #c8102e; font-weight: 600; }
+  .card p { font-size: 13px; margin: 6px 0 0; color: #444; line-height: 1.4; }
+  .card code { font-size: 11px; color: #888; display: block; margin-top: 8px; }
+  .hero { display: flex; gap: 24px; align-items: center; background: #fff; border: 1px solid #e0ddd5; border-radius: 10px; padding: 16px; }
+  .hero img { width: 256px; background: #eaf3e6; border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: 13px; border-radius: 10px; overflow: hidden; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #eee; text-align: left; font-variant-numeric: tabular-nums; }
+  th { background: #1a1a2e; color: #fff; font-weight: 600; }
+  .small { display: flex; gap: 14px; flex-wrap: wrap; }
+  .small figure { margin: 0; background: #fff; border: 1px solid #e0ddd5; border-radius: 8px; padding: 10px; text-align: center; font-size: 12px; width: 110px; }
+  .small img { width: 64px; height: 64px; }
+  .map { display: grid; grid-template-columns: repeat(8, 64px); width: max-content; border-radius: 6px; overflow: hidden; }
+  .map img { width: 64px; height: 64px; display: block; }
+</style>
+</head>
+<body>
+<h1>Vingroup HQ Defense — Asset Sheet</h1>
+<p class="sub">Original vector sprites (SVG) · towers 128px · enemies 64px (boss 96px) · projectiles 32px · tiles 64px</p>
+
+<h2>Base</h2>
+<div class="hero">
+  <img src="../../client/public/sprites/base/vingroup_hq.svg" alt="Vingroup HQ">
+  <div>
+    <b>Vingroup HQ</b>
+    <p>The player's base. The gold "data core" near the top is what the spies are after. Each spy that reaches the HQ steals data (lose lives). Suggested: 20 lives.</p>
+    <code>sprites/base/vingroup_hq.svg · 256×256</code>
+  </div>
+</div>
+
+<h2>Towers</h2>
+<div class="grid">
+  <div class="card"><div class="art"><img src="../../client/public/sprites/towers/vinfast_tower.svg"></div><b>VinFast</b><span class="role">Rapid fire · single target</span><p>EV charger tesla-coil. Fires quick electric bolts.</p><code>towers/vinfast_tower.svg</code></div>
+  <div class="card"><div class="art"><img src="../../client/public/sprites/towers/winmart_tower.svg"></div><b>WinMart</b><span class="role">Splash · slow fire</span><p>Catapults shopping carts that hit everyone in a small area.</p><code>towers/winmart_tower.svg</code></div>
+  <div class="card"><div class="art"><img src="../../client/public/sprites/towers/vinsmart_tower.svg"></div><b>VinSmart</b><span class="role">Stun · detection</span><p>Signal jammer. Briefly stuns spies and reveals disguised ones so other towers can hit them.</p><code>towers/vinsmart_tower.svg</code></div>
+  <div class="card"><div class="art"><img src="../../client/public/sprites/towers/vinhomes_tower.svg"></div><b>Vinhomes</b><span class="role">Blocker · spawner</span><p>Sends security guards onto the road to physically block spies.</p><code>towers/vinhomes_tower.svg</code></div>
+  <div class="card"><div class="art"><img src="../../client/public/sprites/towers/vinfarm_tower.svg"></div><b>VinFarm</b><span class="role">Slow · damage over time</span><p>Shoots vines that tangle spies, slowing them down.</p><code>towers/vinfarm_tower.svg</code></div>
+  <div class="card"><div class="art"><img src="../../client/public/sprites/towers/vinschool_tower.svg"></div><b>Vinschool</b><span class="role">Support aura</span><p>Doesn't attack. Trains nearby towers: +damage and +range in its ring.</p><code>towers/vinschool_tower.svg</code></div>
+</div>
+
+<h2>Enemies — the spies</h2>
+<div class="grid">
+  <div class="card"><div class="art dark"><img src="../../client/public/sprites/enemies/spy_agent.svg" width="96"></div><b>Agent</b><span class="role">Basic</span><p>Trench coat and fedora. Average everything.</p><code>enemies/spy_agent.svg</code></div>
+  <div class="card"><div class="art dark"><img src="../../client/public/sprites/enemies/spy_runner.svg" width="96"></div><b>Runner</b><span class="role">Fast · fragile</span><p>Sprints with a briefcase of stolen documents.</p><code>enemies/spy_runner.svg</code></div>
+  <div class="card"><div class="art dark"><img src="../../client/public/sprites/enemies/spy_hacker.svg" width="96"></div><b>Hacker</b><span class="role">Disables towers</span><p>Hacks the nearest tower for 2 s while in range.</p><code>enemies/spy_hacker.svg</code></div>
+  <div class="card"><div class="art dark"><img src="../../client/public/sprites/enemies/spy_disguised.svg" width="96"></div><b>Infiltrator</b><span class="role">Invisible</span><p>Disguised as a delivery worker. Untargetable until VinSmart reveals them.</p><code>enemies/spy_disguised.svg</code></div>
+  <div class="card"><div class="art dark"><img src="../../client/public/sprites/enemies/spy_heavy.svg" width="96"></div><b>Enforcer</b><span class="role">Tank</span><p>Slow, armored, riot shield blocks 50% of WinMart splash.</p><code>enemies/spy_heavy.svg</code></div>
+  <div class="card"><div class="art dark"><img src="../../client/public/sprites/enemies/spy_boss_mastermind.svg" width="120"></div><b>The Mastermind</b><span class="role">Boss</span><p>Rides a hover-drone, carries a stolen USB drive, drops Runners every few seconds.</p><code>enemies/spy_boss_mastermind.svg</code></div>
+</div>
+
+<h2>Projectiles &amp; effects</h2>
+<div class="small">
+  <figure><img src="../../client/public/sprites/projectiles/electric_bolt.svg"><figcaption>electric_bolt<br>VinFast</figcaption></figure>
+  <figure><img src="../../client/public/sprites/projectiles/shopping_cart.svg"><figcaption>shopping_cart<br>WinMart</figcaption></figure>
+  <figure><img src="../../client/public/sprites/projectiles/signal_wave.svg"><figcaption>signal_wave<br>VinSmart</figcaption></figure>
+  <figure><img src="../../client/public/sprites/projectiles/security_guard.svg"><figcaption>security_guard<br>Vinhomes</figcaption></figure>
+  <figure><img src="../../client/public/sprites/projectiles/vine_seed.svg"><figcaption>vine_seed<br>VinFarm</figcaption></figure>
+  <figure><img src="../../client/public/sprites/projectiles/buff_book.svg"><figcaption>buff_book<br>Vinschool</figcaption></figure>
+</div>
+
+<h2>Map tiles</h2>
+<div class="small">
+  <figure><img src="../../client/public/sprites/tiles/grass.svg"><figcaption>grass</figcaption></figure>
+  <figure><img src="../../client/public/sprites/tiles/road_straight.svg"><figcaption>road_straight</figcaption></figure>
+  <figure><img src="../../client/public/sprites/tiles/road_corner.svg"><figcaption>road_corner</figcaption></figure>
+  <figure><img src="../../client/public/sprites/tiles/build_pad.svg"><figcaption>build_pad</figcaption></figure>
+</div>
+<p class="sub" style="margin-top:14px">Sample layout:</p>
+<div class="map" id="map"></div>
+
+<h2>Suggested starting stats</h2>
+<table>
+  <tr><th>Tower</th><th>Cost</th><th>Damage</th><th>Fire rate (/s)</th><th>Range (tiles)</th><th>Special</th></tr>
+  <tr><td>VinFast</td><td>100</td><td>8</td><td>4.0</td><td>3.0</td><td>—</td></tr>
+  <tr><td>WinMart</td><td>150</td><td>30</td><td>0.6</td><td>3.5</td><td>Splash radius 1 tile</td></tr>
+  <tr><td>VinSmart</td><td>125</td><td>4</td><td>1.0</td><td>3.0</td><td>Stun 0.8 s · reveals Infiltrators</td></tr>
+  <tr><td>Vinhomes</td><td>175</td><td>10</td><td>1.0</td><td>2.0</td><td>3 guards, 60 HP each, respawn 8 s</td></tr>
+  <tr><td>VinFarm</td><td>110</td><td>3/s</td><td>0.8</td><td>2.5</td><td>Slow 40% for 2 s</td></tr>
+  <tr><td>Vinschool</td><td>200</td><td>—</td><td>—</td><td>2.0</td><td>+25% damage, +15% range to towers in aura</td></tr>
+</table>
+<br>
+<table>
+  <tr><th>Spy</th><th>HP</th><th>Speed (tiles/s)</th><th>Reward</th><th>Lives stolen</th><th>Special</th></tr>
+  <tr><td>Agent</td><td>60</td><td>1.0</td><td>8</td><td>1</td><td>—</td></tr>
+  <tr><td>Runner</td><td>30</td><td>2.2</td><td>6</td><td>1</td><td>—</td></tr>
+  <tr><td>Hacker</td><td>80</td><td>0.9</td><td>15</td><td>1</td><td>Disables nearest tower 2 s, every 6 s</td></tr>
+  <tr><td>Infiltrator</td><td>70</td><td>1.1</td><td>15</td><td>2</td><td>Hidden until revealed</td></tr>
+  <tr><td>Enforcer</td><td>300</td><td>0.6</td><td>25</td><td>2</td><td>Takes 50% splash damage</td></tr>
+  <tr><td>Mastermind</td><td>2000</td><td>0.5</td><td>200</td><td>10</td><td>Spawns 2 Runners every 5 s</td></tr>
+</table>
+
+<script>
+  // 8x5 sample map: G grass, P pad, H horizontal road, V vertical road, corners as rotated road_corner
+  const T = '../../client/public/sprites/tiles/';
+  const layout = [
+    'G P G G G P G G',
+    'H H H a G G G G',
+    'G P G V G P G G',
+    'G G G c H H H H',
+    'G G P G G P G G',
+  ];
+  const map = document.getElementById('map');
+  for (const row of layout) for (const k of row.split(' ')) {
+    const img = document.createElement('img');
+    if (k === 'G') img.src = T + 'grass.svg';
+    if (k === 'P') img.src = T + 'build_pad.svg';
+    if (k === 'H') img.src = T + 'road_straight.svg';
+    if (k === 'V') { img.src = T + 'road_straight.svg'; img.style.transform = 'rotate(90deg)'; }
+    if (k === 'a') img.src = T + 'road_corner.svg';                                   // left + bottom
+    if (k === 'c') { img.src = T + 'road_corner.svg'; img.style.transform = 'rotate(180deg)'; } // top + right
+    map.appendChild(img);
+  }
+</script>
+</body>
+</html>

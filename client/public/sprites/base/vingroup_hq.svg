@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b6fb6"/>
+      <stop offset="0.5" stop-color="#8fc3ff"/>
+      <stop offset="1" stop-color="#2a4f8a"/>
+    </linearGradient>
+    <linearGradient id="glassSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#21406f"/>
+      <stop offset="1" stop-color="#16294a"/>
+    </linearGradient>
+    <linearGradient id="podium" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9edf2"/>
+      <stop offset="1" stop-color="#b8c1cc"/>
+    </linearGradient>
+  </defs>
+  <!-- shadow -->
+  <ellipse cx="128" cy="236" rx="104" ry="14" fill="#000" opacity="0.25"/>
+  <!-- podium -->
+  <rect x="34" y="182" width="188" height="50" rx="4" fill="url(#podium)" stroke="#1a1a2e" stroke-width="3"/>
+  <rect x="34" y="182" width="188" height="10" fill="#c8102e" stroke="#1a1a2e" stroke-width="3"/>
+  <!-- entrance -->
+  <rect x="108" y="200" width="40" height="32" fill="#2a4f8a" stroke="#1a1a2e" stroke-width="3"/>
+  <line x1="128" y1="200" x2="128" y2="232" stroke="#8fc3ff" stroke-width="2"/>
+  <rect x="48" y="202" width="44" height="18" fill="#8fc3ff" stroke="#1a1a2e" stroke-width="2"/>
+  <rect x="164" y="202" width="44" height="18" fill="#8fc3ff" stroke="#1a1a2e" stroke-width="2"/>
+  <!-- main tower: stepped, tapering skyscraper -->
+  <path d="M84 182 L84 70 L96 58 L96 40 L110 28 L110 14 L128 4 L146 14 L146 28 L160 40 L160 58 L172 70 L172 182 Z" fill="url(#glass)" stroke="#1a1a2e" stroke-width="3" stroke-linejoin="round"/>
+  <!-- side shading -->
+  <path d="M146 28 L160 40 L160 58 L172 70 L172 182 L150 182 L150 70 Z" fill="url(#glassSide)" opacity="0.55"/>
+  <!-- spire -->
+  <line x1="128" y1="4" x2="128" y2="-8" stroke="#1a1a2e" stroke-width="3"/>
+  <circle cx="128" cy="4" r="3" fill="#c8102e"/>
+  <!-- window bands -->
+  <g stroke="#dfefff" stroke-width="2" opacity="0.7">
+    <line x1="88" y1="84" x2="168" y2="84"/>
+    <line x1="88" y1="98" x2="168" y2="98"/>
+    <line x1="88" y1="112" x2="168" y2="112"/>
+    <line x1="88" y1="126" x2="168" y2="126"/>
+    <line x1="88" y1="140" x2="168" y2="140"/>
+    <line x1="88" y1="154" x2="168" y2="154"/>
+    <line x1="88" y1="168" x2="168" y2="168"/>
+    <line x1="100" y1="50" x2="156" y2="50"/>
+    <line x1="114" y1="36" x2="142" y2="36"/>
+  </g>
+  <g stroke="#1a1a2e" stroke-width="1.5" opacity="0.35">
+    <line x1="106" y1="70" x2="106" y2="182"/>
+    <line x1="128" y1="14" x2="128" y2="182"/>
+    <line x1="150" y1="70" x2="150" y2="182"/>
+  </g>
+  <!-- sign -->
+  <rect x="66" y="158" width="124" height="22" rx="4" fill="#c8102e" stroke="#1a1a2e" stroke-width="3"/>
+  <text x="128" y="174" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff" textLength="108" lengthAdjust="spacingAndGlyphs">VINGROUP HQ</text>
+  <!-- data core glow (what the spies want) -->
+  <circle cx="128" cy="62" r="9" fill="#ffd23f" stroke="#1a1a2e" stroke-width="2.5"/>
+  <circle cx="128" cy="62" r="14" fill="none" stroke="#ffd23f" stroke-width="2" opacity="0.6"/>
+  <!-- flags -->
+  <line x1="46" y1="182" x2="46" y2="150" stroke="#1a1a2e" stroke-width="2.5"/>
+  <path d="M46 150 L64 155 L46 160 Z" fill="#c8102e" stroke="#1a1a2e" stroke-width="1.5"/>
+  <line x1="210" y1="182" x2="210" y2="150" stroke="#1a1a2e" stroke-width="2.5"/>
+  <path d="M210 150 L228 155 L210 160 Z" fill="#c8102e" stroke="#1a1a2e" stroke-width="1.5"/>
+</svg>

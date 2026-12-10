@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Agent: basic spy. Trench coat, fedora, sunglasses. -->
+  <ellipse cx="32" cy="60" rx="14" ry="3.5" fill="#000" opacity="0.25"/>
+  <!-- legs -->
+  <rect x="24" y="46" width="6" height="12" fill="#2b2d42" stroke="#1a1a2e" stroke-width="2"/>
+  <rect x="34" y="46" width="6" height="12" fill="#2b2d42" stroke="#1a1a2e" stroke-width="2"/>
+  <!-- coat -->
+  <path d="M18 50 L20 28 C22 24 42 24 44 28 L46 50 Z" fill="#a8844f" stroke="#1a1a2e" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M32 26 L28 36 L32 50 M32 26 L36 36" fill="none" stroke="#1a1a2e" stroke-width="1.8"/>
+  <line x1="20" y1="40" x2="44" y2="40" stroke="#6e5230" stroke-width="3"/>
+  <!-- head -->
+  <circle cx="32" cy="19" r="8" fill="#f0c9a0" stroke="#1a1a2e" stroke-width="2.5"/>
+  <rect x="25" y="17" width="14" height="4" rx="2" fill="#1a1a2e"/>
+  <!-- fedora -->
+  <ellipse cx="32" cy="12" rx="13" ry="3" fill="#3d3d4d" stroke="#1a1a2e" stroke-width="2"/>
+  <path d="M24 12 L25 4 C27 2 37 2 39 4 L40 12 Z" fill="#3d3d4d" stroke="#1a1a2e" stroke-width="2"/>
+  <rect x="24.5" y="8" width="15" height="2.5" fill="#1a1a2e"/>
+</svg>

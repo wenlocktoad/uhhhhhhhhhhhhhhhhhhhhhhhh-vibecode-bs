@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Runner: fast, low HP. Sprinting with a stolen-docs briefcase. -->
+  <ellipse cx="32" cy="60" rx="14" ry="3.5" fill="#000" opacity="0.25"/>
+  <!-- speed lines -->
+  <g stroke="#9aa5b1" stroke-width="2" stroke-linecap="round"><line x1="2" y1="26" x2="12" y2="26"/><line x1="4" y1="34" x2="14" y2="34"/><line x1="2" y1="42" x2="10" y2="42"/></g>
+  <!-- legs mid-stride -->
+  <path d="M30 44 L22 54 L18 52" fill="none" stroke="#1a1a2e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 44 L40 52 L46 50" fill="none" stroke="#1a1a2e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- body (black suit, leaning forward) -->
+  <path d="M24 46 L26 26 C28 22 40 22 42 26 L40 46 Z" fill="#22223b" stroke="#1a1a2e" stroke-width="2.5" stroke-linejoin="round" transform="rotate(10 32 36)"/>
+  <path d="M33 25 L34 38" stroke="#e63946" stroke-width="2.5" transform="rotate(10 32 36)"/>
+  <!-- arm + briefcase -->
+  <path d="M40 30 L48 36" stroke="#22223b" stroke-width="5" stroke-linecap="round"/>
+  <rect x="44" y="36" width="14" height="10" rx="1.5" fill="#7a4a21" stroke="#1a1a2e" stroke-width="2"/>
+  <path d="M48 36 L48 34 L54 34 L54 36" fill="none" stroke="#1a1a2e" stroke-width="1.8"/>
+  <path d="M50 38 L52 44" stroke="#fff" stroke-width="1" opacity="0.6"/>
+  <!-- head -->
+  <circle cx="36" cy="16" r="7.5" fill="#f0c9a0" stroke="#1a1a2e" stroke-width="2.5"/>
+  <rect x="31" y="14" width="12" height="3.5" rx="1.5" fill="#1a1a2e"/>
+  <path d="M29 12 C30 6 42 6 43 12" fill="#1a1a2e"/>
+</svg>
