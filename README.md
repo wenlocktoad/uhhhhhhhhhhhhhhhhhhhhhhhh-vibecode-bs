@@ -16,4 +16,7 @@ npm test           # unit + API
 npm run test:e2e   # Playwright (first run: npx playwright install chromium)
 ```
 
+## Art
+Sprites are in `client/public/sprites`. See [docs/design/sprites.md](docs/design/sprites.md) for how to load and draw them, and open `docs/design/asset-sheet.html` to see them all.
+
 See CLAUDE.md for the development method and the feature split.
