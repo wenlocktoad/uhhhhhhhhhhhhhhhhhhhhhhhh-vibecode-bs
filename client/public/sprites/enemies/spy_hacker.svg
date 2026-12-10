@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Hacker: can disable a tower briefly when in range. Hoodie + glowing laptop. -->
+  <ellipse cx="32" cy="60" rx="14" ry="3.5" fill="#000" opacity="0.25"/>
+  <rect x="24" y="46" width="6" height="12" fill="#1f2a44" stroke="#1a1a2e" stroke-width="2"/>
+  <rect x="34" y="46" width="6" height="12" fill="#1f2a44" stroke="#1a1a2e" stroke-width="2"/>
+  <!-- hoodie body -->
+  <path d="M18 50 L20 28 C22 22 42 22 44 28 L46 50 Z" fill="#2d6a4f" stroke="#1a1a2e" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- hood + shadowed face -->
+  <path d="M21 24 C21 8 43 8 43 24 C43 28 21 28 21 24 Z" fill="#2d6a4f" stroke="#1a1a2e" stroke-width="2.5"/>
+  <ellipse cx="32" cy="21" rx="7" ry="6" fill="#0d1321"/>
+  <circle cx="29" cy="21" r="1.6" fill="#4cff9a"/>
+  <circle cx="35" cy="21" r="1.6" fill="#4cff9a"/>
+  <!-- laptop -->
+  <path d="M20 38 L44 38 L48 44 L16 44 Z" fill="#9aa5b1" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="22" y="28" width="20" height="11" rx="1" fill="#0d1321" stroke="#1a1a2e" stroke-width="2"/>
+  <text x="32" y="36" text-anchor="middle" font-family="Consolas, monospace" font-size="6" font-weight="700" fill="#4cff9a">01_</text>
+  <!-- glow -->
+  <ellipse cx="32" cy="32" rx="16" ry="10" fill="#4cff9a" opacity="0.12"/>
+</svg>

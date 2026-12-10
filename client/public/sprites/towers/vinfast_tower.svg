@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- VinFast: EV Charger Tesla-coil. Fast-firing electric bolts. -->
+  <ellipse cx="64" cy="116" rx="46" ry="9" fill="#000" opacity="0.25"/>
+  <path d="M22 112 L30 94 L98 94 L106 112 Z" fill="#9aa5b1" stroke="#1a1a2e" stroke-width="3" stroke-linejoin="round"/>
+  <!-- charger body -->
+  <rect x="40" y="38" width="48" height="60" rx="8" fill="#1e6bd6" stroke="#1a1a2e" stroke-width="3"/>
+  <rect x="46" y="46" width="36" height="22" rx="3" fill="#0d1b33" stroke="#1a1a2e" stroke-width="2"/>
+  <rect x="49" y="58" width="22" height="6" rx="1" fill="#4cff9a"/>
+  <text x="64" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="7" fill="#4cff9a">100%</text>
+  <!-- plug cable -->
+  <path d="M88 72 C100 72 102 86 94 92" fill="none" stroke="#1a1a2e" stroke-width="4" stroke-linecap="round"/>
+  <!-- coil top -->
+  <rect x="56" y="24" width="16" height="16" fill="#c0c8d2" stroke="#1a1a2e" stroke-width="3"/>
+  <circle cx="64" cy="18" r="10" fill="#7fd3ff" stroke="#1a1a2e" stroke-width="3"/>
+  <circle cx="64" cy="18" r="4" fill="#fff"/>
+  <!-- sparks -->
+  <path d="M50 12 L44 6 L48 4 L40 -2" fill="none" stroke="#ffe14d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 12 L84 6 L80 4 L88 -2" fill="none" stroke="#ffe14d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- lightning emblem -->
+  <path d="M66 72 L58 84 L64 84 L60 94 L70 80 L64 80 Z" fill="#ffe14d" stroke="#1a1a2e" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- nameplate -->
+  <rect x="34" y="100" width="60" height="13" rx="3" fill="#1a1a2e"/>
+  <text x="64" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="9" fill="#fff" letter-spacing="0.5">VINFAST</text>
+</svg>

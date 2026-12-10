@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- connects LEFT and BOTTOM; rotate for other corners -->
+  <rect width="64" height="64" fill="#7cc36b"/>
+  <path d="M-4 32 L12 32 A20 20 0 0 1 32 52 L32 68" fill="none" stroke="#c9ccd3" stroke-width="48"/>
+  <path d="M-4 32 L12 32 A20 20 0 0 1 32 52 L32 68" fill="none" stroke="#5b5f6b" stroke-width="40"/>
+  <path d="M0 32 L12 32 A20 20 0 0 1 32 52 L32 64" fill="none" stroke="#ffd23f" stroke-width="4" stroke-dasharray="12 8"/>
+</svg>

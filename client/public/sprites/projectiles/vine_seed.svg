@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- VinFarm projectile (slow) -->
+  <path d="M4 26 C10 20 8 12 16 10 C24 8 22 4 28 4" fill="none" stroke="#2f8f3e" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="10" cy="17" rx="4" ry="2.4" fill="#5fd36e" stroke="#1a1a2e" stroke-width="1.2" transform="rotate(-40 10 17)"/>
+  <ellipse cx="22" cy="8" rx="4" ry="2.4" fill="#5fd36e" stroke="#1a1a2e" stroke-width="1.2" transform="rotate(20 22 8)"/>
+  <circle cx="5" cy="26" r="3.5" fill="#8a5a2b" stroke="#1a1a2e" stroke-width="1.5"/>
+</svg>

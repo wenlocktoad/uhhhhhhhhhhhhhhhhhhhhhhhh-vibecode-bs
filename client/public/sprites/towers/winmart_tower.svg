@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- WinMart: shopping-cart catapult. Slow, heavy splash damage. -->
+  <ellipse cx="64" cy="116" rx="46" ry="9" fill="#000" opacity="0.25"/>
+  <path d="M22 112 L30 94 L98 94 L106 112 Z" fill="#9aa5b1" stroke="#1a1a2e" stroke-width="3" stroke-linejoin="round"/>
+  <!-- store -->
+  <rect x="30" y="54" width="68" height="44" fill="#f4efe6" stroke="#1a1a2e" stroke-width="3"/>
+  <!-- awning -->
+  <path d="M26 54 L102 54 L96 42 L32 42 Z" fill="#e3262f" stroke="#1a1a2e" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#fff">
+    <path d="M40 42 L48 42 L46 54 L36 54 Z"/>
+    <path d="M58 42 L66 42 L66 54 L56 54 Z" transform="translate(2 0)"/>
+    <path d="M78 42 L86 42 L92 54 L82 54 Z"/>
+  </g>
+  <path d="M26 54 L102 54 L96 42 L32 42 Z" fill="none" stroke="#1a1a2e" stroke-width="3" stroke-linejoin="round"/>
+  <!-- door + window -->
+  <rect x="56" y="70" width="16" height="28" fill="#7fb8e8" stroke="#1a1a2e" stroke-width="2.5"/>
+  <rect x="36" y="62" width="16" height="14" fill="#7fb8e8" stroke="#1a1a2e" stroke-width="2"/>
+  <rect x="76" y="62" width="16" height="14" fill="#7fb8e8" stroke="#1a1a2e" stroke-width="2"/>
+  <text x="44" y="73" text-anchor="middle" font-family="Arial" font-weight="900" font-size="7" fill="#e3262f">SALE</text>
+  <!-- catapult arm on roof -->
+  <line x1="50" y1="42" x2="84" y2="10" stroke="#7a4a21" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="54" cy="40" r="4" fill="#555" stroke="#1a1a2e" stroke-width="2"/>
+  <!-- cart loaded -->
+  <g transform="translate(76 0)">
+    <path d="M0 8 L22 8 L19 20 L4 20 Z" fill="#c0c8d2" stroke="#1a1a2e" stroke-width="2.5" stroke-linejoin="round"/>
+    <line x1="6" y1="8" x2="6" y2="20" stroke="#1a1a2e" stroke-width="1.2"/>
+    <line x1="11" y1="8" x2="11" y2="20" stroke="#1a1a2e" stroke-width="1.2"/>
+    <line x1="16" y1="8" x2="16" y2="20" stroke="#1a1a2e" stroke-width="1.2"/>
+    <circle cx="6" cy="24" r="2.5" fill="#1a1a2e"/>
+    <circle cx="17" cy="24" r="2.5" fill="#1a1a2e"/>
+  </g>
+  <!-- nameplate -->
+  <rect x="34" y="100" width="60" height="13" rx="3" fill="#1a1a2e"/>
+  <text x="64" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="9" fill="#fff" letter-spacing="0.5">WINMART</text>
+</svg>

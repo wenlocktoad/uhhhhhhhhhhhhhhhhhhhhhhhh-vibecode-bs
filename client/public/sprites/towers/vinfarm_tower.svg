@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- VinFarm: vine silo. Shoots tangling vines that slow spies. -->
+  <ellipse cx="64" cy="116" rx="46" ry="9" fill="#000" opacity="0.25"/>
+  <path d="M22 112 L30 94 L98 94 L106 112 Z" fill="#9aa5b1" stroke="#1a1a2e" stroke-width="3" stroke-linejoin="round"/>
+  <!-- barn -->
+  <path d="M26 98 L26 60 L46 44 L66 60 L66 98 Z" fill="#b5462c" stroke="#1a1a2e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M22 62 L46 40 L70 62" fill="none" stroke="#f4efe6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="36" y="74" width="20" height="24" fill="#f4efe6" stroke="#1a1a2e" stroke-width="2.5"/>
+  <path d="M36 74 L56 98 M56 74 L36 98" stroke="#b5462c" stroke-width="2.5"/>
+  <!-- silo -->
+  <rect x="66" y="30" width="30" height="68" fill="#d8dde3" stroke="#1a1a2e" stroke-width="3"/>
+  <path d="M66 30 A15 14 0 0 1 96 30 Z" fill="#3fae5a" stroke="#1a1a2e" stroke-width="3"/>
+  <g stroke="#1a1a2e" stroke-width="1.2" opacity="0.4">
+    <line x1="66" y1="46" x2="96" y2="46"/><line x1="66" y1="62" x2="96" y2="62"/><line x1="66" y1="78" x2="96" y2="78"/>
+  </g>
+  <!-- vines curling over silo -->
+  <path d="M70 98 C60 84 86 76 76 62 C68 50 92 44 84 26 C80 18 90 10 98 12" fill="none" stroke="#2f8f3e" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#5fd36e" stroke="#1a1a2e" stroke-width="1.2">
+    <ellipse cx="72" cy="80" rx="5" ry="3" transform="rotate(-30 72 80)"/>
+    <ellipse cx="86" cy="58" rx="5" ry="3" transform="rotate(30 86 58)"/>
+    <ellipse cx="80" cy="38" rx="5" ry="3" transform="rotate(-20 80 38)"/>
+    <ellipse cx="96" cy="14" rx="5" ry="3" transform="rotate(10 96 14)"/>
+  </g>
+  <!-- crops -->
+  <g fill="#3fae5a" stroke="#1a1a2e" stroke-width="1"><path d="M100 98 L102 86 L104 98 Z"/><path d="M106 98 L108 84 L110 98 Z"/></g>
+  <!-- nameplate -->
+  <rect x="34" y="100" width="60" height="13" rx="3" fill="#1a1a2e"/>
+  <text x="64" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="9" fill="#fff" letter-spacing="0.5">VINFARM</text>
+</svg>
