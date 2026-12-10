@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import Anthropic from '@anthropic-ai/sdk'
+import { GoogleGenAI, ApiError } from '@google/genai'
 import { buildSystemPrompt, formatGameState } from '../chat/prompt.js'
 
 const MAX_TURNS = 20
@@ -18,23 +18,43 @@ function validate(messages) {
   return null
 }
 
-function toApiMessages(messages, gameState) {
+function toContents(messages, gameState) {
   const state = formatGameState(gameState)
   return messages.map((m, i) => {
-    if (i !== messages.length - 1 || !state) return { role: m.role, content: m.content }
-    return { role: 'user', content: [{ type: 'text', text: state }, { type: 'text', text: m.content }] }
+    const parts = [{ text: m.content }]
+    if (i === messages.length - 1 && state) parts.unshift({ text: state })
+    return { role: m.role === 'assistant' ? 'model' : 'user', parts }
   })
 }
 
 function errorResponse(error) {
-  if (error instanceof Anthropic.RateLimitError) return [429, 'The Tactician is busy, try again in a moment']
-  if (error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.CredentialsError) return [503, 'The Tactician is not configured']
-  if (error instanceof Anthropic.APIConnectionError) return [502, 'Could not reach the Tactician']
-  if (error instanceof Anthropic.APIError) return [502, 'The Tactician had a problem answering']
-  return [500, 'Unexpected error']
+  if (!(error instanceof ApiError)) return [502, 'Could not reach the Tactician']
+  if (error.status === 429) return [429, 'The Tactician is busy, try again in a moment']
+  if (error.status === 401 || error.status === 403) return [503, 'The Tactician is not configured']
+  return [502, 'The Tactician had a problem answering']
 }
 
-export function createChatRouter({ getClient = () => new Anthropic() } = {}) {
+const RETRY_ON = [429, 503]
+
+async function generate(client, request) {
+  const models = [process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite', process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash']
+  for (const [i, model] of models.entries()) {
+    try {
+      return await client.models.generateContent({ ...request, model })
+    } catch (error) {
+      const canRetry = i < models.length - 1 && error instanceof ApiError && RETRY_ON.includes(error.status)
+      if (!canRetry) throw error
+      console.warn(`${model} returned ${error.status}, retrying with ${models[i + 1]}`)
+    }
+  }
+}
+
+function defaultClient() {
+  const apiKey = process.env.GEMINI_API_KEY
+  return apiKey ? new GoogleGenAI({ apiKey }) : null
+}
+
+export function createChatRouter({ getClient = defaultClient } = {}) {
   const router = Router()
   let client
 
@@ -43,27 +63,19 @@ export function createChatRouter({ getClient = () => new Anthropic() } = {}) {
     const invalid = validate(messages)
     if (invalid) return res.status(400).json({ error: invalid })
 
-    try {
-      client ??= getClient()
-      const response = await client.beta.messages.create({
-        model: process.env.CLAUDE_MODEL || 'claude-opus-5-5',
-        max_tokens: 16000,
-        output_config: { effort: 'low' },
-        betas: ['server-side-fallback-2026-07-01'],
-        fallbacks: 'default',
-        cache_control: { type: 'ephemeral' },
-        system: SYSTEM,
-        messages: toApiMessages(messages, gameState)
-      })
+    client ??= getClient()
+    if (!client) return res.status(503).json({ error: 'The Tactician is not configured' })
 
-      if (response.stop_reason === 'refusal') {
-        return res.json({ reply: "I can't help with that one. Ask me about towers, waves or strategy!" })
-      }
-      const reply = response.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim()
-      res.json({ reply })
+    try {
+      const response = await generate(client, {
+        contents: toContents(messages, gameState),
+        config: { systemInstruction: SYSTEM }
+      })
+      const reply = response.text?.trim()
+      res.json({ reply: reply || "I can't help with that one. Ask me about towers, waves or strategy!" })
     } catch (error) {
       const [status, message] = errorResponse(error)
-      if (status >= 500) console.error('chat error:', error)
+      console.error('chat error:', error)
       res.status(status).json({ error: message })
     }
   })
