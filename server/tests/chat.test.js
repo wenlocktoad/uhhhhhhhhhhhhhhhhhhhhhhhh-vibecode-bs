@@ -1,15 +1,15 @@
 import { describe, it, expect, vi } from 'vitest'
 import request from 'supertest'
-import { ApiError } from '@google/genai'
+import Anthropic from '@anthropic-ai/sdk'
 import { createApp } from '../src/app.js'
 import { formatGameState } from '../src/chat/prompt.js'
 
 function appWith(create) {
-  const client = { models: { generateContent: create } }
+  const client = { beta: { messages: { create } } }
   return createApp({ chat: { getClient: () => client } })
 }
 
-const reply = (text) => ({ text })
+const reply = (text, extra = {}) => ({ stop_reason: 'end_turn', content: [{ type: 'text', text }], ...extra })
 const ask = (app, body) => request(app).post('/api/chat').send(body)
 
 describe('POST /api/chat', () => {
@@ -20,8 +20,8 @@ describe('POST /api/chat', () => {
     expect(res.status).toBe(200)
     expect(res.body).toEqual({ reply: 'Build a VinFast near the first bend.' })
     const params = create.mock.calls[0][0]
-    expect(params.config.systemInstruction).toContain('VinFast')
-    expect(params.contents).toEqual([{ role: 'user', parts: [{ text: 'What should I build?' }] }])
+    expect(params.system).toContain('VinFast')
+    expect(params.messages).toEqual([{ role: 'user', content: 'What should I build?' }])
   })
 
   it('attaches the game state to the latest user message', async () => {
@@ -35,11 +35,9 @@ describe('POST /api/chat', () => {
       gameState: { wave: 3, gold: 120, lives: 18, towers: [{ type: 'vinfast', x: 2, y: 4 }] }
     })
 
-    const contents = create.mock.calls[0][0].contents
-    expect(contents[1].role).toBe('model')
-    const last = contents.at(-1)
-    expect(last.parts[0].text).toContain('"wave":3')
-    expect(last.parts[1].text).toBe('help')
+    const last = create.mock.calls[0][0].messages.at(-1)
+    expect(last.content[0].text).toContain('"wave":3')
+    expect(last.content[1].text).toBe('help')
   })
 
   it.each([
@@ -55,44 +53,25 @@ describe('POST /api/chat', () => {
     expect(create).not.toHaveBeenCalled()
   })
 
-  it('answers politely when the reply is blocked or empty', async () => {
-    const create = vi.fn().mockResolvedValue({ text: undefined })
+  it('answers politely on a refusal', async () => {
+    const create = vi.fn().mockResolvedValue({ stop_reason: 'refusal', content: [] })
     const res = await ask(appWith(create), { messages: [{ role: 'user', content: 'x' }] })
     expect(res.status).toBe(200)
     expect(res.body.reply).toMatch(/can't help/)
   })
 
-  it('retries on the fallback model when the main one is overloaded', async () => {
-    vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const create = vi.fn()
-      .mockRejectedValueOnce(new ApiError({ message: 'high demand', status: 503 }))
-      .mockResolvedValueOnce(reply('Fallback answer'))
-    const res = await ask(appWith(create), { messages: [{ role: 'user', content: 'x' }] })
-    expect(res.body).toEqual({ reply: 'Fallback answer' })
-    expect(create.mock.calls[0][0].model).not.toBe(create.mock.calls[1][0].model)
-  })
-
-  it('maps rate limits to 429 when both models fail', async () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {})
-    vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const create = vi.fn().mockRejectedValue(new ApiError({ message: 'quota', status: 429 }))
+  it('maps rate limits to 429', async () => {
+    const create = vi.fn().mockRejectedValue(new Anthropic.RateLimitError(429, {}, 'slow down', new Headers()))
     const res = await ask(appWith(create), { messages: [{ role: 'user', content: 'x' }] })
     expect(res.status).toBe(429)
     expect(res.body.error).toMatch(/busy/)
   })
 
-  it('maps a rejected API key to 503', async () => {
+  it('maps a bad API key to 503', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
-    const create = vi.fn().mockRejectedValue(new ApiError({ message: 'denied', status: 403 }))
+    const create = vi.fn().mockRejectedValue(new Anthropic.AuthenticationError(401, {}, 'bad key', new Headers()))
     const res = await ask(appWith(create), { messages: [{ role: 'user', content: 'x' }] })
     expect(res.status).toBe(503)
-  })
-
-  it('returns 503 when no API key is set', async () => {
-    const app = createApp({ chat: { getClient: () => null } })
-    const res = await ask(app, { messages: [{ role: 'user', content: 'x' }] })
-    expect(res.status).toBe(503)
-    expect(res.body.error).toMatch(/not configured/)
   })
 })
 

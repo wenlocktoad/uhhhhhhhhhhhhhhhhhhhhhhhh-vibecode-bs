@@ -4,7 +4,7 @@ An original browser tower defense game. Players place towers on a grid to stop w
 
 ## Stack
 - client/: Vue 3 + Vite. The game renders on a `<canvas>`; menus, HUD and the chat panel are Vue components.
-- server/: Express + Mongoose (MongoDB). JWT auth. Proxies the chatbot to the Gemini API (`@google/genai`, model from `GEMINI_MODEL`, retried once on `GEMINI_FALLBACK_MODEL` when overloaded).
+- server/: Express + Mongoose (MongoDB). JWT auth. Proxies the chatbot to the Claude API (`@anthropic-ai/sdk`, model from `CLAUDE_MODEL`).
 - shared/gameData.js: tower, enemy and starting stats. The single source of truth for the game engine and the chatbot prompt.
 - JavaScript (ES modules), no TypeScript.
 
@@ -44,6 +44,6 @@ An original browser tower defense game. Players place towers on a grid to stop w
 - Keep code minimal and simple. No verbose comments; only comment the non-obvious "why".
 - Game logic stays pure and deterministic (pass time deltas and random seeds in) so it is testable.
 - Never commit secrets. Keys go in .env (gitignored); add new variables to .env.example.
-- The Gemini API key is used only on the server. The client never calls the AI provider directly.
+- The Claude API key is used only on the server. The client never calls Anthropic directly.
 - Validate request bodies on the server and return `{ error: string }` with a proper status code on failure.
 - Commit messages: short imperative summary, e.g. `Add frost tower slow effect`.

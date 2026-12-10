@@ -1,8 +1,10 @@
 import mongoose from 'mongoose';
-import app from './app.js';
+import { createApp } from './app.js';
 
 const PORT = process.env.PORT || 3000;
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/tower-defense';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/towerdefense';
+
+const app = createApp();
 
 async function start() {
   await mongoose.connect(MONGODB_URI);

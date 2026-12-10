@@ -1,92 +1,72 @@
-import { Router } from 'express';
-import Anthropic from '@anthropic-ai/sdk';
-import * as gameData from '../../../shared/gameData.js';
+import { Router } from 'express'
+import Anthropic from '@anthropic-ai/sdk'
+import { buildSystemPrompt, formatGameState } from '../chat/prompt.js'
 
-const router = Router();
+const MAX_TURNS = 20
+const MAX_CHARS = 1000
+const SYSTEM = buildSystemPrompt()
 
-// Support either named `TOWERS` or `default.towers` depending on shared/gameData.js export shape
-const towerCatalog = gameData.TOWERS ?? gameData.default?.towers ?? {};
-const validTowerTypes = new Set(Object.keys(towerCatalog));
-
-function sanitizeGameState(raw) {
-  if (!raw || typeof raw !== 'object') return null;
-
-  const towers = Array.isArray(raw.towers)
-    ? raw.towers
-        .filter(
-          (t) =>
-            t &&
-            typeof t.type === 'string' &&
-            (validTowerTypes.size === 0 || validTowerTypes.has(t.type)) &&
-            typeof t.x === 'number' &&
-            typeof t.y === 'number'
-        )
-        .map(({ type, x, y }) => ({ type, x, y }))
-    : [];
-
-  return {
-    wave: typeof raw.wave === 'number' ? raw.wave : undefined,
-    gold: typeof raw.gold === 'number' ? raw.gold : undefined,
-    lives: typeof raw.lives === 'number' ? raw.lives : undefined,
-    towers,
-  };
+function validate(messages) {
+  if (!Array.isArray(messages) || messages.length === 0) return 'messages must be a non-empty array'
+  if (messages.length > MAX_TURNS) return `at most ${MAX_TURNS} messages`
+  for (const m of messages) {
+    if (!m || !['user', 'assistant'].includes(m.role)) return 'role must be user or assistant'
+    if (typeof m.content !== 'string' || !m.content.trim()) return 'content must be a non-empty string'
+    if (m.content.length > MAX_CHARS) return `content must be at most ${MAX_CHARS} characters`
+  }
+  if (messages[0].role !== 'user' || messages.at(-1).role !== 'user') return 'first and last message must be from the user'
+  return null
 }
 
-function buildSystemPrompt(gameState) {
-  const base = [
-    'You are the AI Tactician for a browser Tower Defense game.',
-    'Give concise, actionable strategy advice based on the game stats and current state.',
-    `Game data: ${JSON.stringify(gameData)}`,
-  ];
-
-  if (gameState) {
-    base.push(`Current player state: ${JSON.stringify(gameState)}`);
-  }
-
-  return base.join('\n\n');
+function toApiMessages(messages, gameState) {
+  const state = formatGameState(gameState)
+  return messages.map((m, i) => {
+    if (i !== messages.length - 1 || !state) return { role: m.role, content: m.content }
+    return { role: 'user', content: [{ type: 'text', text: state }, { type: 'text', text: m.content }] }
+  })
 }
 
-router.post('/', async (req, res) => {
-  const { messages, gameState } = req.body ?? {};
+function errorResponse(error) {
+  if (error instanceof Anthropic.RateLimitError) return [429, 'The Tactician is busy, try again in a moment']
+  if (error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.CredentialsError) return [503, 'The Tactician is not configured']
+  if (error instanceof Anthropic.APIConnectionError) return [502, 'Could not reach the Tactician']
+  if (error instanceof Anthropic.APIError) return [502, 'The Tactician had a problem answering']
+  return [500, 'Unexpected error']
+}
 
-  if (!Array.isArray(messages) || messages.length === 0) {
-    return res.status(400).json({ error: 'messages must be a non-empty array' });
-  }
+export function createChatRouter({ getClient = () => new Anthropic() } = {}) {
+  const router = Router()
+  let client
 
-  const sanitizedMessages = messages
-    .filter(
-      (m) =>
-        m &&
-        (m.role === 'user' || m.role === 'assistant') &&
-        typeof m.content === 'string' &&
-        m.content.trim().length > 0
-    )
-    .map(({ role, content }) => ({ role, content: content.trim() }));
+  router.post('/', async (req, res) => {
+    const { messages, gameState } = req.body ?? {}
+    const invalid = validate(messages)
+    if (invalid) return res.status(400).json({ error: invalid })
 
-  if (sanitizedMessages.length === 0) {
-    return res.status(400).json({ error: 'messages must contain valid role and content' });
-  }
+    try {
+      client ??= getClient()
+      const response = await client.beta.messages.create({
+        model: process.env.CLAUDE_MODEL || 'claude-opus-5-5',
+        max_tokens: 16000,
+        output_config: { effort: 'low' },
+        betas: ['server-side-fallback-2026-07-01'],
+        fallbacks: 'default',
+        cache_control: { type: 'ephemeral' },
+        system: SYSTEM,
+        messages: toApiMessages(messages, gameState)
+      })
 
-  if (!process.env.ANTHROPIC_API_KEY) {
-    return res.status(503).json({ error: 'ANTHROPIC_API_KEY is not configured' });
-  }
+      if (response.stop_reason === 'refusal') {
+        return res.json({ reply: "I can't help with that one. Ask me about towers, waves or strategy!" })
+      }
+      const reply = response.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim()
+      res.json({ reply })
+    } catch (error) {
+      const [status, message] = errorResponse(error)
+      if (status >= 500) console.error('chat error:', error)
+      res.status(status).json({ error: message })
+    }
+  })
 
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-  const cleanState = sanitizeGameState(gameState);
-
-  const response = await client.messages.create({
-    model: process.env.CLAUDE_MODEL || 'claude-sonnet-4-20250514',
-    max_tokens: 400,
-    system: buildSystemPrompt(cleanState),
-    messages: sanitizedMessages,
-  });
-
-  const reply = response.content
-    .filter((block) => block.type === 'text')
-    .map((block) => block.text)
-    .join('\n');
-
-  return res.json({ reply });
-});
-
-export default router;
+  return router
+}
