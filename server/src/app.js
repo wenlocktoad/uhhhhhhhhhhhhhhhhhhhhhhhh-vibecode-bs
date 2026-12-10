@@ -1,6 +1,6 @@
 import express from 'express';
 import authRoutes from './routes/auth.js';
-import chatRoutes from './routes/chat.js';
+import scoreRoutes from './routes/scores.js';
 
 const app = express();
 
@@ -19,7 +19,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
-app.use('/api/chat', chatRoutes);
+app.use('/api/scores', scoreRoutes);
 
 app.use((err, _req, res, _next) => {
   res.status(err.status || 500).json({ error: err.message || 'Internal server error' });
