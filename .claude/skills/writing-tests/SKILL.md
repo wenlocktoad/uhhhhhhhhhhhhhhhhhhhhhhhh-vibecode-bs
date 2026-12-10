@@ -15,7 +15,7 @@ description: Use when adding or changing code in client/src/game, server/src, or
 - Game logic: call functions with explicit inputs (state, dt, seed) and assert the returned state. No canvas, no timers.
 - API: import `createApp()` from server/src/app.js and use `request(app)`. Never call `listen`.
 - Database tests use `mongodb-memory-server` (add it as a devDependency of server the first time it is needed), never the real database.
-- Chatbot tests mock `@anthropic-ai/sdk` with `vi.mock`. Tests never call the real API.
+- Chatbot tests pass a fake client through `createApp({ chat: { getClient } })` (see server/tests/chat.test.js). Tests never call the real API. Playwright tests stub `/api/chat` with `page.route`.
 - Playwright: select elements by role or label (`getByRole`, `getByLabel`), not CSS classes.
 - Cover the happy path plus at least one failure case (invalid input, not enough gold, unauthorized).
 - Run `npm test` (and `npm run test:e2e` for UI changes) before committing.
